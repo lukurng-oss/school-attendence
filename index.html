@@ -1,0 +1,363 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.wrap{background:#12151a;border-radius:var(--border-radius-lg);padding:24px;color:#e2e8f0}
+.header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:16px;border-bottom:0.5px solid #2a2f3a}
+.title-block h2{font-size:16px;font-weight:500;color:#f1f5f9}
+.title-block p{font-size:12px;color:#64748b;margin-top:3px}
+.date-pill{background:#1e2330;border:0.5px solid #2a2f3a;border-radius:var(--border-radius-md);padding:8px 14px;text-align:right}
+.date-pill .day{font-size:11px;color:#64748b;letter-spacing:0.05em}
+.date-pill .date-val{font-size:14px;font-weight:500;color:#94a3b8;margin-top:2px}
+.sec-label{font-size:10px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#475569;margin-bottom:10px}
+.class-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.ccard{background:#1e2330;border:0.5px solid #2a2f3a;border-radius:var(--border-radius-md);padding:14px 12px;transition:border-color 0.2s}
+.ccard:focus-within{border-color:#378add}
+.ccard-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ccard-header .cls-name{font-size:12px;font-weight:500;letter-spacing:0.06em}
+.saved-badge{font-size:10px;padding:2px 8px;border-radius:10px;display:none}
+.ccard .inputs-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ccard label{font-size:10px;color:#475569;display:block;margin-bottom:4px}
+.ccard input{width:100%;background:#12151a;border:0.5px solid #2a2f3a;border-radius:6px;padding:6px 4px;color:#f1f5f9;font-size:16px;font-weight:500;text-align:center;outline:none}
+.ccard input:focus{border-color:#378add}
+.save-btn{width:100%;margin-top:10px;padding:7px 0;border-radius:6px;font-size:12px;font-weight:500;cursor:pointer;border:0.5px solid;background:transparent;transition:all 0.15s;letter-spacing:0.04em}
+.save-btn:active{transform:scale(0.98)}
+.pp-name{color:#7F77DD}.pp-btn{color:#7F77DD;border-color:#534AB7}.pp-btn:hover{background:#1a1830}
+.c1-name{color:#1D9E75}.c1-btn{color:#1D9E75;border-color:#0F6E56}.c1-btn:hover{background:#0f1f1a}
+.c2-name{color:#1D9E75}.c2-btn{color:#1D9E75;border-color:#0F6E56}.c2-btn:hover{background:#0f1f1a}
+.c3-name{color:#1D9E75}.c3-btn{color:#1D9E75;border-color:#0F6E56}.c3-btn:hover{background:#0f1f1a}
+.c4-name{color:#1D9E75}.c4-btn{color:#1D9E75;border-color:#0F6E56}.c4-btn:hover{background:#0f1f1a}
+.c5-name{color:#D85A30}.c5-btn{color:#D85A30;border-color:#993C1D}.c5-btn:hover{background:#1e1510}
+.pp-badge{background:#1a1830;color:#7F77DD}
+.mid-badge{background:#0f1f1a;color:#1D9E75}
+.v-badge{background:#1e1510;color:#D85A30}
+.divider{height:0.5px;background:#2a2f3a;margin-bottom:20px}
+.output-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}
+.out-box{border-radius:var(--border-radius-md);padding:16px;border:0.5px solid}
+.out-box-pp{background:#1a1830;border-color:#534AB7}
+.out-box-mid{background:#0f1f1a;border-color:#0F6E56}
+.out-box-v{background:#1e1510;border-color:#993C1D}
+.ob-tag{font-size:10px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:12px}
+.out-box-pp .ob-tag{color:#7F77DD}
+.out-box-mid .ob-tag{color:#1D9E75}
+.out-box-v .ob-tag{color:#D85A30}
+.ob-class-label{font-size:11px;color:#64748b;margin-bottom:2px}
+.ob-present{font-size:28px;font-weight:500;line-height:1}
+.out-box-pp .ob-present{color:#AFA9EC}
+.out-box-mid .ob-present{color:#5DCAA5}
+.out-box-v .ob-present{color:#F0997B}
+.ob-total{font-size:12px;color:#475569;margin-top:4px}
+.ob-pct{font-size:13px;font-weight:500;margin-top:8px;padding-top:8px;border-top:0.5px solid}
+.out-box-pp .ob-pct{border-color:#534AB7;color:#AFA9EC}
+.out-box-mid .ob-pct{border-color:#0F6E56;color:#5DCAA5}
+.out-box-v .ob-pct{border-color:#993C1D;color:#F0997B}
+.pct-bar{height:4px;border-radius:2px;background:#2a2f3a;margin-top:8px;overflow:hidden}
+.pct-bar-fill{height:100%;border-radius:2px;transition:width 0.4s ease}
+.pp-fill{background:#7F77DD}.mid-fill{background:#1D9E75}.v-fill{background:#D85A30}
+.grand-row{background:#1e2330;border:0.5px solid #2a2f3a;border-radius:var(--border-radius-md);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.grand-row .g-label{font-size:12px;color:#64748b}
+.grand-right{display:flex;align-items:baseline;gap:6px}
+.g-val{font-size:22px;font-weight:500;color:#f1f5f9}
+.g-pct{font-size:12px;color:#94a3b8;margin-left:8px}
+.total-box{background:#0d1117;border:0.5px solid #1d4ed8;border-radius:var(--border-radius-md);padding:16px 20px;margin-bottom:20px}
+.total-box-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.t-cell{padding:0 16px;border-right:0.5px solid #1e293b;text-align:center}
+.t-cell:first-child{padding-left:0}
+.t-cell:last-child{border-right:none}
+.t-label{font-size:10px;color:#475569;letter-spacing:0.05em;margin-bottom:6px}
+.t-val{font-size:22px;font-weight:500}
+.t-sub{font-size:11px;color:#475569;margin-top:3px}
+.enrolled-val{color:#378add}.absent-val{color:#E24B4A}.present-val{color:#5DCAA5}.pct-val{color:#94a3b8}
+.total-tag{font-size:10px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#378add;margin-bottom:14px}
+.saved-log{background:#0d1117;border:0.5px solid #2a2f3a;border-radius:var(--border-radius-md);padding:16px}
+.saved-log-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.saved-log-header span{font-size:10px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#475569}
+.clear-btn{font-size:11px;color:#E24B4A;background:transparent;border:0.5px solid #A32D2D;border-radius:6px;padding:4px 10px;cursor:pointer}
+.clear-btn:hover{background:#1a0a0a}
+.log-empty{font-size:12px;color:#334155;text-align:center;padding:16px 0}
+.log-table{width:100%;border-collapse:collapse;font-size:12px}
+.log-table th{font-size:10px;color:#475569;font-weight:500;text-align:left;padding:0 8px 8px 0;border-bottom:0.5px solid #1e293b;white-space:nowrap}
+.log-table td{padding:8px 8px 8px 0;border-bottom:0.5px solid #1a1f2a;color:#94a3b8;vertical-align:middle}
+.log-table tr:last-child td{border-bottom:none}
+.log-cls-badge{display:inline-block;font-size:10px;font-weight:500;padding:2px 8px;border-radius:10px}
+.toast{position:absolute;bottom:16px;right:16px;padding:8px 14px;border-radius:var(--border-radius-md);font-size:12px;font-weight:500;opacity:0;transition:opacity 0.3s;pointer-events:none;background:#1D9E75;color:#E1F5EE}
+</style>
+
+<div class="wrap" style="position:relative">
+  <h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden">Daily school attendance calculator with per-class save</h2>
+
+  <div class="header">
+    <div class="title-block">
+      <h2>Daily attendance register</h2>
+      <p>Each class teacher enters and saves their own data</p>
+    </div>
+    <div class="date-pill">
+      <div class="day" id="day-name">—</div>
+      <div class="date-val" id="date-str">—</div>
+    </div>
+  </div>
+
+  <div class="sec-label">Class-wise entry — enter present count and save</div>
+
+  <div class="class-grid">
+    <div class="ccard" id="card-pp">
+      <div class="ccard-header">
+        <span class="cls-name pp-name">PP</span>
+        <span class="saved-badge pp-badge" id="badge-pp">Saved</span>
+      </div>
+      <div class="inputs-row">
+        <div><label>Present today</label><input type="number" id="inp-pp" min="0" placeholder="0"></div>
+        <div><label>Total strength</label><input type="number" id="cap-pp" min="0" placeholder="0"></div>
+      </div>
+      <button class="save-btn pp-btn" onclick="saveClass('pp')">Save PP entry</button>
+    </div>
+
+    <div class="ccard" id="card-1">
+      <div class="ccard-header">
+        <span class="cls-name c1-name">Class I</span>
+        <span class="saved-badge mid-badge" id="badge-1">Saved</span>
+      </div>
+      <div class="inputs-row">
+        <div><label>Present today</label><input type="number" id="inp-1" min="0" placeholder="0"></div>
+        <div><label>Total strength</label><input type="number" id="cap-1" min="0" placeholder="0"></div>
+      </div>
+      <button class="save-btn c1-btn" onclick="saveClass('1')">Save Class I entry</button>
+    </div>
+
+    <div class="ccard" id="card-2">
+      <div class="ccard-header">
+        <span class="cls-name c2-name">Class II</span>
+        <span class="saved-badge mid-badge" id="badge-2">Saved</span>
+      </div>
+      <div class="inputs-row">
+        <div><label>Present today</label><input type="number" id="inp-2" min="0" placeholder="0"></div>
+        <div><label>Total strength</label><input type="number" id="cap-2" min="0" placeholder="0"></div>
+      </div>
+      <button class="save-btn c2-btn" onclick="saveClass('2')">Save Class II entry</button>
+    </div>
+
+    <div class="ccard" id="card-3">
+      <div class="ccard-header">
+        <span class="cls-name c3-name">Class III</span>
+        <span class="saved-badge mid-badge" id="badge-3">Saved</span>
+      </div>
+      <div class="inputs-row">
+        <div><label>Present today</label><input type="number" id="inp-3" min="0" placeholder="0"></div>
+        <div><label>Total strength</label><input type="number" id="cap-3" min="0" placeholder="0"></div>
+      </div>
+      <button class="save-btn c3-btn" onclick="saveClass('3')">Save Class III entry</button>
+    </div>
+
+    <div class="ccard" id="card-4">
+      <div class="ccard-header">
+        <span class="cls-name c4-name">Class IV</span>
+        <span class="saved-badge mid-badge" id="badge-4">Saved</span>
+      </div>
+      <div class="inputs-row">
+        <div><label>Present today</label><input type="number" id="inp-4" min="0" placeholder="0"></div>
+        <div><label>Total strength</label><input type="number" id="cap-4" min="0" placeholder="0"></div>
+      </div>
+      <button class="save-btn c4-btn" onclick="saveClass('4')">Save Class IV entry</button>
+    </div>
+
+    <div class="ccard" id="card-5">
+      <div class="ccard-header">
+        <span class="cls-name c5-name">Class V</span>
+        <span class="saved-badge v-badge" id="badge-5">Saved</span>
+      </div>
+      <div class="inputs-row">
+        <div><label>Present today</label><input type="number" id="inp-5" min="0" placeholder="0"></div>
+        <div><label>Total strength</label><input type="number" id="cap-5" min="0" placeholder="0"></div>
+      </div>
+      <button class="save-btn c5-btn" onclick="saveClass('5')">Save Class V entry</button>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sec-label">Attendance summary — updates after each save</div>
+
+  <div class="output-grid">
+    <div class="out-box out-box-pp">
+      <div class="ob-tag">Pre-primary</div>
+      <div class="ob-class-label">PP — present</div>
+      <div class="ob-present" id="out-pp-present">0</div>
+      <div class="ob-total" id="out-pp-total">of 0 enrolled</div>
+      <div class="pct-bar"><div class="pct-bar-fill pp-fill" id="bar-pp" style="width:0%"></div></div>
+      <div class="ob-pct" id="pct-pp">0% attendance</div>
+    </div>
+    <div class="out-box out-box-mid">
+      <div class="ob-tag">Classes I – IV</div>
+      <div class="ob-class-label">Combined present</div>
+      <div class="ob-present" id="out-mid-present">0</div>
+      <div class="ob-total" id="out-mid-total">of 0 enrolled</div>
+      <div style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:4px">
+        <div style="font-size:11px;color:#475569">I: <span id="b1" style="color:#5DCAA5">0</span></div>
+        <div style="font-size:11px;color:#475569">II: <span id="b2" style="color:#5DCAA5">0</span></div>
+        <div style="font-size:11px;color:#475569">III: <span id="b3" style="color:#5DCAA5">0</span></div>
+        <div style="font-size:11px;color:#475569">IV: <span id="b4" style="color:#5DCAA5">0</span></div>
+      </div>
+      <div class="pct-bar"><div class="pct-bar-fill mid-fill" id="bar-mid" style="width:0%"></div></div>
+      <div class="ob-pct" id="pct-mid">0% attendance</div>
+    </div>
+    <div class="out-box out-box-v">
+      <div class="ob-tag">Class V</div>
+      <div class="ob-class-label">Class V — present</div>
+      <div class="ob-present" id="out-v-present">0</div>
+      <div class="ob-total" id="out-v-total">of 0 enrolled</div>
+      <div class="pct-bar"><div class="pct-bar-fill v-fill" id="bar-v" style="width:0%"></div></div>
+      <div class="ob-pct" id="pct-v">0% attendance</div>
+    </div>
+  </div>
+
+  <div class="grand-row">
+    <span class="g-label">School total — all classes present</span>
+    <div class="grand-right">
+      <span class="g-val" id="grand-present">0</span>
+      <span class="g-pct" id="grand-info">of 0 &nbsp;|&nbsp; 0%</span>
+    </div>
+  </div>
+
+  <div class="total-box">
+    <div class="total-tag">School-wide student overview</div>
+    <div class="total-box-inner">
+      <div class="t-cell"><div class="t-label">Total enrolled</div><div class="t-val enrolled-val" id="tot-enrolled">0</div><div class="t-sub">all classes</div></div>
+      <div class="t-cell"><div class="t-label">Present today</div><div class="t-val present-val" id="tot-present">0</div><div class="t-sub">in school</div></div>
+      <div class="t-cell"><div class="t-label">Absent today</div><div class="t-val absent-val" id="tot-absent">0</div><div class="t-sub">students away</div></div>
+      <div class="t-cell"><div class="t-label">Overall %</div><div class="t-val pct-val" id="tot-pct">0%</div><div class="t-sub">attendance rate</div></div>
+    </div>
+    <div style="margin-top:14px"><div style="height:6px;background:#1e293b;border-radius:3px;overflow:hidden"><div id="grand-bar" style="height:100%;border-radius:3px;background:#378add;width:0%;transition:width 0.4s ease"></div></div></div>
+  </div>
+
+  <div class="saved-log">
+    <div class="saved-log-header">
+      <span>Saved entries log</span>
+      <button class="clear-btn" onclick="clearLog()">Clear all</button>
+    </div>
+    <div id="log-empty" class="log-empty">No entries saved yet — teachers can save their class data above.</div>
+    <table class="log-table" id="log-table" style="display:none">
+      <thead>
+        <tr>
+          <th>Class</th>
+          <th>Saved at</th>
+          <th>Present</th>
+          <th>Enrolled</th>
+          <th>Absent</th>
+          <th>Rate</th>
+        </tr>
+      </thead>
+      <tbody id="log-body"></tbody>
+    </table>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+var days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+var months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var now=new Date();
+document.getElementById('day-name').textContent=days[now.getDay()];
+document.getElementById('date-str').textContent=now.getDate()+' '+months[now.getMonth()]+' '+now.getFullYear();
+
+var saved={pp:{present:0,cap:0,done:false},'1':{present:0,cap:0,done:false},'2':{present:0,cap:0,done:false},'3':{present:0,cap:0,done:false},'4':{present:0,cap:0,done:false},'5':{present:0,cap:0,done:false}};
+var logEntries=[];
+
+var clsLabels={pp:'PP','1':'Class I','2':'Class II','3':'Class III','4':'Class IV','5':'Class V'};
+var badgeTypes={pp:'pp-badge','1':'mid-badge','2':'mid-badge','3':'mid-badge','4':'mid-badge','5':'v-badge'};
+
+function g(id){return parseInt(document.getElementById(id).value)||0;}
+function pct(p,t){return t>0?Math.round(p/t*100):0;}
+
+function showToast(msg){
+  var t=document.getElementById('toast');
+  t.textContent=msg;t.style.opacity='1';
+  setTimeout(function(){t.style.opacity='0';},2000);
+}
+
+function saveClass(cls){
+  var p=g('inp-'+cls),c=g('cap-'+cls);
+  saved[cls]={present:p,cap:c,done:true};
+  var badge=document.getElementById('badge-'+cls);
+  badge.style.display='inline-block';
+  var t=new Date();
+  var timeStr=t.getHours().toString().padStart(2,'0')+':'+t.getMinutes().toString().padStart(2,'0');
+  logEntries.push({cls:cls,label:clsLabels[cls],time:timeStr,present:p,cap:c,badgeType:badgeTypes[cls]});
+  renderLog();
+  updateSummary();
+  showToast(clsLabels[cls]+' entry saved');
+}
+
+function updateSummary(){
+  var pp=saved.pp.present,capPP=saved.pp.cap;
+  var c1=saved['1'].present,c2=saved['2'].present,c3=saved['3'].present,c4=saved['4'].present;
+  var cap1=saved['1'].cap,cap2=saved['2'].cap,cap3=saved['3'].cap,cap4=saved['4'].cap;
+  var c5=saved['5'].present,cap5=saved['5'].cap;
+  var midP=c1+c2+c3+c4,midT=cap1+cap2+cap3+cap4;
+  var totalP=pp+midP+c5,totalE=capPP+midT+cap5;
+  var absent=totalE>totalP?totalE-totalP:0;
+
+  document.getElementById('out-pp-present').textContent=pp;
+  document.getElementById('out-pp-total').textContent='of '+capPP+' enrolled';
+  document.getElementById('bar-pp').style.width=Math.min(pct(pp,capPP),100)+'%';
+  document.getElementById('pct-pp').textContent=pct(pp,capPP)+'% attendance';
+
+  document.getElementById('out-mid-present').textContent=midP;
+  document.getElementById('out-mid-total').textContent='of '+midT+' enrolled';
+  document.getElementById('bar-mid').style.width=Math.min(pct(midP,midT),100)+'%';
+  document.getElementById('pct-mid').textContent=pct(midP,midT)+'% attendance';
+  document.getElementById('b1').textContent=c1;
+  document.getElementById('b2').textContent=c2;
+  document.getElementById('b3').textContent=c3;
+  document.getElementById('b4').textContent=c4;
+
+  document.getElementById('out-v-present').textContent=c5;
+  document.getElementById('out-v-total').textContent='of '+cap5+' enrolled';
+  document.getElementById('bar-v').style.width=Math.min(pct(c5,cap5),100)+'%';
+  document.getElementById('pct-v').textContent=pct(c5,cap5)+'% attendance';
+
+  document.getElementById('grand-present').textContent=totalP;
+  document.getElementById('grand-info').textContent='of '+totalE+'\u00a0|\u00a0'+pct(totalP,totalE)+'%';
+  document.getElementById('tot-enrolled').textContent=totalE;
+  document.getElementById('tot-present').textContent=totalP;
+  document.getElementById('tot-absent').textContent=absent;
+  document.getElementById('tot-pct').textContent=pct(totalP,totalE)+'%';
+  document.getElementById('grand-bar').style.width=Math.min(pct(totalP,totalE),100)+'%';
+}
+
+function renderLog(){
+  if(logEntries.length===0){
+    document.getElementById('log-empty').style.display='block';
+    document.getElementById('log-table').style.display='none';
+    return;
+  }
+  document.getElementById('log-empty').style.display='none';
+  document.getElementById('log-table').style.display='table';
+  var tbody=document.getElementById('log-body');
+  tbody.innerHTML='';
+  logEntries.slice().reverse().forEach(function(e){
+    var absent=e.cap>e.present?e.cap-e.present:0;
+    var rate=pct(e.present,e.cap);
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td><span class="log-cls-badge '+e.badgeType+'">'+e.label+'</span></td>'
+      +'<td>'+e.time+'</td>'
+      +'<td style="color:#5DCAA5;font-weight:500">'+e.present+'</td>'
+      +'<td style="color:#94a3b8">'+e.cap+'</td>'
+      +'<td style="color:#E24B4A">'+absent+'</td>'
+      +'<td style="color:#378add">'+rate+'%</td>';
+    tbody.appendChild(tr);
+  });
+}
+
+function clearLog(){
+  logEntries=[];
+  Object.keys(saved).forEach(function(k){saved[k]={present:0,cap:0,done:false};});
+  ['pp','1','2','3','4','5'].forEach(function(k){
+    document.getElementById('badge-'+k).style.display='none';
+    document.getElementById('inp-'+k).value='';
+    document.getElementById('cap-'+k).value='';
+  });
+  updateSummary();
+  renderLog();
+  showToast('All entries cleared');
+}
+</script>
